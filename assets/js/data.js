@@ -74,12 +74,12 @@ const PRODUCTS = [
     ],
     list: ["Patines de bolas con y sin jaula", "Patines de rodillos", "Versiones anticorrosivas", "Accesorios para elementos de frenado y de bloqueo", "Accesorios para relubricación", "Distintas combinaciones de retenes."],
     catalogs: [
-      { brand: "rexroth", label: "Catálogo Bosch — Patines de bolas sobre raíles", url: pdf("guiaslineales-Patinesdebolassobrerailes.pdf") },
-      { brand: "thk", label: "Catálogo THK — Guías lineales", url: pdf("3GuiasLinealesTHK.pdf") },
-      { brand: "hiwin", label: "Catálogo HIWIN — Guías lineales", url: pdf("Guias-Lineales-HiwinLINEARTEC.pdf") },
-      { brand: "rexroth", label: "Catálogo Bosch — Guías lineales (2)", url: pdf("1(8759).pdf") },
-      { brand: "hiwin", label: "Catálogo HIWIN — Guías lineales modelo CG", url: pdf("Guias-lineales-modeloCG.PDF") },
-      { brand: "rexroth", label: "Catálogo Bosch — Guías lineales (3)", url: pdf("1(4106).pdf") },
+      { brand: "rexroth", label: "Patines de bolas sobre raíles", url: pdf("guiaslineales-Patinesdebolassobrerailes.pdf") },
+      { brand: "thk", label: "Guías lineales", url: pdf("3GuiasLinealesTHK.pdf") },
+      { brand: "hiwin", label: "Guías lineales", url: pdf("Guias-Lineales-HiwinLINEARTEC.pdf") },
+      { brand: "rexroth", label: "Guías lineales (2)", url: pdf("1(8759).pdf") },
+      { brand: "hiwin", label: "Guías lineales modelo CG", url: pdf("Guias-lineales-modeloCG.PDF") },
+      { brand: "rexroth", label: "Guías lineales (3)", url: pdf("1(4106).pdf") },
     ],
   },
   {
@@ -92,10 +92,10 @@ const PRODUCTS = [
     ],
     list: ["Tuercas", "Portatuercas", "Tornillos de bolas recirculantes", "Mecanizado de extremos de husillos", "Soportes para extremos de husillos"],
     catalogs: [
-      { brand: "hiwin", label: "Catálogo HIWIN — Husillos de bolas", url: pdf("Husillos-de-bolas-HiwinLINEARTEC.pdf") },
-      { brand: "thk", label: "Catálogo THK — Tornillos de bolas recirculantes", url: pdf("Tonillosdebolasrecirculantes-THK.pdf") },
-      { brand: "rexroth", label: "Catálogo Bosch — Tornillos de bolas recirculantes", url: pdf("Tornillosdebolasrecirculantes-Bosch.pdf") },
-      { brand: "cromsteel", label: "Catálogo Cromsteel", url: pdf("8cromsteel.pdf") },
+      { brand: "hiwin", label: "Husillos de bolas", url: pdf("Husillos-de-bolas-HiwinLINEARTEC.pdf") },
+      { brand: "thk", label: "Tornillos de bolas recirculantes", url: pdf("Tonillosdebolasrecirculantes-THK.pdf") },
+      { brand: "rexroth", label: "Tornillos de bolas recirculantes", url: pdf("Tornillosdebolasrecirculantes-Bosch.pdf") },
+      { brand: "cromsteel", label: "Catálogo general", url: pdf("8cromsteel.pdf") },
     ],
   },
   {
@@ -108,9 +108,9 @@ const PRODUCTS = [
     ],
     list: ["Rodamientos lineales compactos", "Rodamientos lineales standard", "Rodamientos lineales autoalineantes", "Rodamientos lineales antigiro", "Ejes de acero de precisión milimétricos y en pulgadas", "Ejes de acero con soporte", "Soportes de ejes", "Sets lineales abiertos y cerrados"],
     catalogs: [
-      { brand: "cromsteel", label: "Catálogo Cromsteel", url: pdf("8cromsteel.pdf") },
-      { brand: "rexroth", label: "Catálogo Bosch — Ejes y rodamientos lineales", url: pdf("ejes-RodamientosLineales.pdf") },
-      { brand: "thk", label: "Catálogo THK — Ball Spline", url: pdf("EJESYRODAMIENTOSBallSpline.pdf") },
+      { brand: "cromsteel", label: "Catálogo general", url: pdf("8cromsteel.pdf") },
+      { brand: "rexroth", label: "Ejes y rodamientos lineales", url: pdf("ejes-RodamientosLineales.pdf") },
+      { brand: "thk", label: "Ball Spline", url: pdf("EJESYRODAMIENTOSBallSpline.pdf") },
     ],
   },
   {
@@ -123,9 +123,9 @@ const PRODUCTS = [
     list: ["Guías de rodillos cruzados y bolillas tipo GR, VR y NG", "Guías del tipo RM y RV", "Guías del tipo RVA con superficie antifricción", "Conjuntos armados tipo TR y TRL"],
     after: ["Consultar por piezas customizadas."],
     catalogs: [
-      { brand: "thk", label: "Catálogo THK — Guías de rodillos cruzados", url: pdf("Guias-rodilloscruzados.pdf") },
-      { brand: "thk", label: "Catálogo THK — Rodillos cruzados planos", url: pdf("rodillos-CRUZADOSplanos.pdf") },
-      { brand: "rosa", label: "Catálogo Rosa — Guías de rodillos cruzados", url: pdf("GuiasderodilloscruzadosROSA.pdf") },
+      { brand: "thk", label: "Guías de rodillos cruzados", url: pdf("Guias-rodilloscruzados.pdf") },
+      { brand: "thk", label: "Rodillos cruzados planos", url: pdf("rodillos-CRUZADOSplanos.pdf") },
+      { brand: "rosa", label: "Guías de rodillos cruzados", url: pdf("GuiasderodilloscruzadosROSA.pdf") },
     ],
   },
   {
@@ -137,16 +137,16 @@ const PRODUCTS = [
     ],
     list: ["Compact Rail", "X-Rail", "Easy Rail", "Mono Rail", "Curviline", "Uniline", "Telescopic"],
     catalogs: [
-      { brand: "rollon", label: "Catálogo Rollon — Compact Rail", url: pdf("compactrail.pdf") },
-      { brand: "rollon", label: "Catálogo Rollon — Curviline", url: pdf("curviline.pdf") },
-      { brand: "rollon", label: "Catálogo Rollon — Hegra Rail", url: pdf("hegrarail.pdf") },
-      { brand: "rollon", label: "Catálogo Rollon — Light Rail", url: pdf("lightrail.pdf") },
-      { brand: "rollon", label: "Catálogo Rollon — Linear Line", url: pdf("LinearLineES.pdf") },
-      { brand: "rollon", label: "Catálogo Rollon — Mono Rail", url: pdf("monorail.pdf") },
-      { brand: "rollon", label: "Catálogo Rollon — Prismatic Rail", url: pdf("prismaticrail.pdf") },
-      { brand: "rollon", label: "Catálogo Rollon — Speedy Rail", url: pdf("speedyrail.pdf") },
-      { brand: "rollon", label: "Catálogo Rollon — Telescopic Line", url: pdf("TelescopicLineES.pdf") },
-      { brand: "rollon", label: "Catálogo Rollon — X-Rail", url: pdf("xrail.pdf") },
+      { brand: "rollon", label: "Compact Rail", url: pdf("compactrail.pdf") },
+      { brand: "rollon", label: "Curviline", url: pdf("curviline.pdf") },
+      { brand: "rollon", label: "Hegra Rail", url: pdf("hegrarail.pdf") },
+      { brand: "rollon", label: "Light Rail", url: pdf("lightrail.pdf") },
+      { brand: "rollon", label: "Linear Line", url: pdf("LinearLineES.pdf") },
+      { brand: "rollon", label: "Mono Rail", url: pdf("monorail.pdf") },
+      { brand: "rollon", label: "Prismatic Rail", url: pdf("prismaticrail.pdf") },
+      { brand: "rollon", label: "Speedy Rail", url: pdf("speedyrail.pdf") },
+      { brand: "rollon", label: "Telescopic Line", url: pdf("TelescopicLineES.pdf") },
+      { brand: "rollon", label: "X-Rail", url: pdf("xrail.pdf") },
     ],
   },
   {
@@ -155,8 +155,8 @@ const PRODUCTS = [
     body: ["Ideales para recorridos largos con baja carga.", "Se distinguen por las siguientes características:"],
     list: ["Gran velocidad", "Construcción compacta", "Poco peso", "Montaje simple", "Bajo rozamiento y funcionamiento silencioso", "Unidades de guiado completas", "Posibilidad de disponer de cada elemento por separado"],
     catalogs: [
-      { brand: "rexroth", label: "Catálogo Bosch — Guías con roldanas", url: pdf("12guiasroldanasBosch.pdf") },
-      { brand: "cts", label: "Catálogo CTS — Guías con roldanas y actuadores lineales", url: pdf("Guiasconroldanas-actuadoreslineales.pdf") },
+      { brand: "rexroth", label: "Guías con roldanas", url: pdf("12guiasroldanasBosch.pdf") },
+      { brand: "cts", label: "Guías con roldanas y actuadores lineales", url: pdf("Guiasconroldanas-actuadoreslineales.pdf") },
     ],
   },
   {
@@ -167,8 +167,8 @@ const PRODUCTS = [
       "Consultar por equipos disponibles para entrega en 5 días laborales desde la OC.",
     ],
     catalogs: [
-      { brand: "rexroth", label: "Catálogo Bosch — Actuadores lineales", url: pdf("actuadores-lineales-2.pdf") },
-      { brand: "cts", label: "Catálogo CTS — Guías con roldanas y actuadores lineales", url: pdf("Guiasconroldanas-actuadoreslineales.pdf") },
+      { brand: "rexroth", label: "Actuadores lineales", url: pdf("actuadores-lineales-2.pdf") },
+      { brand: "cts", label: "Guías con roldanas y actuadores lineales", url: pdf("Guiasconroldanas-actuadoreslineales.pdf") },
     ],
   },
   {
@@ -179,8 +179,8 @@ const PRODUCTS = [
       { title: "Drivers", text: "Sistema de control de paso que trabaja con una tecnología caracterizada por controlar la posición y la velocidad de un equipo. Existen drivers para motores de 2 y 3 fases, con alimentación continua y alterna, control por pulso y dirección, control de corriente, con certificación CE." },
     ],
     catalogs: [
-      { brand: "fulling", label: "Catálogo Fulling Motor", url: pdf("19Fulling.pdf") },
-      { brand: "yako", label: "Catálogo YAKO — Manual", url: pdf("20YAKOManual.pdf") },
+      { brand: "fulling", label: "Catálogo general", url: pdf("19Fulling.pdf") },
+      { brand: "yako", label: "Manual", url: pdf("20YAKOManual.pdf") },
     ],
   },
   {
@@ -191,8 +191,8 @@ const PRODUCTS = [
       "Certificación CE/UL.",
     ],
     catalogs: [
-      { brand: "hiwin", label: "Catálogo HIWIN — Servomotores", url: pdf("Servomotores.pdf") },
-      { brand: "hiwin", label: "Catálogo HIWIN — Servomotores brochure (EN)", url: pdf("servomotoresbrochure-EN-(5918).pdf") },
+      { brand: "hiwin", label: "Servomotores", url: pdf("Servomotores.pdf") },
+      { brand: "hiwin", label: "Servomotores brochure (EN)", url: pdf("servomotoresbrochure-EN-(5918).pdf") },
     ],
   },
   {
@@ -214,7 +214,7 @@ const PRODUCTS = [
     id: "cadenas-portacables", name: "Cadenas portacables", cats: ["portacables"], brands: ["fesma"],
     images: imgs(103, 105, 107, 109, 115),
     body: ["Especialmente diseñadas para equipamientos que poseen movimiento y trasladan algún tipo de cable o manguera.", "Su uso permite trasladarlos de manera segura y eficiente."],
-    catalogs: [{ brand: "fesma", label: "Catálogo Fesma", url: pdf("22fesmacompressed.pdf") }],
+    catalogs: [{ brand: "fesma", label: "Catálogo general", url: pdf("22fesmacompressed.pdf") }],
   },
   {
     id: "rodamientos-antirretroceso", name: "Rodamientos antirretroceso", cats: ["rodamientos"], brands: ["cts"],
@@ -224,7 +224,7 @@ const PRODUCTS = [
       "Disponemos de un amplio y variado stock.",
       "Series UKCC-CSK-KK-US-AS-NSS-UF-NF-GF-NFR-GL-AL-GFRN",
     ],
-    catalogs: [{ brand: "cts", label: "Catálogo CTS — Rodamientos antirretroceso", url: pdf("23AntirretrocesoCTS.pdf") }],
+    catalogs: [{ brand: "cts", label: "Rodamientos antirretroceso", url: pdf("23AntirretrocesoCTS.pdf") }],
   },
   {
     id: "rodamientos-especiales", name: "Rodamientos especiales", cats: ["rodamientos"], brands: [],
@@ -239,15 +239,15 @@ const PRODUCTS = [
       { title: "Acoples", text: "Diseñados para pequeños, medianos y altos torques. Su característica principal es la transmisión de potencia con cero juego. Aplicaciones: alternativas con motores paso a paso, servomotores, etc." },
       { title: "Anillos de fijación", text: "Ideales para transmitir potencia sin juego con elevado rango de precisión. Específicamente diseñados para eliminar chaveteros, posibilidades para bloqueo interno y externo. Aplicación en industrias papeleras, siderúrgicas, navales, etc." },
     ],
-    catalogs: [{ brand: "ringfeder", label: "RINGFEDER — Ingresar al sitio web", url: "http://www.ringfeder.com/", web: true }],
+    catalogs: [{ brand: "ringfeder", label: "Ingresar al sitio web", url: "http://www.ringfeder.com/", web: true }],
   },
   {
     id: "bolillas-transportadoras", name: "Bolillas transportadoras", cats: ["bolillas"], brands: ["alwayse", "rexroth"],
     images: imgs(149, 151, 153, 155),
     body: ["Su diseño reduce enormemente la fricción y permite que grandes cargas puedan ser desplazadas con un esfuerzo mínimo multidireccional."],
     catalogs: [
-      { brand: "alwayse", label: "Catálogo Alwayse", url: pdf("bolastransportadoras.pdf") },
-      { brand: "rexroth", label: "Catálogo Bosch — Bolillas transportadoras", url: pdf("bolillas-transportadoras.pdf") },
+      { brand: "alwayse", label: "Catálogo general", url: pdf("bolastransportadoras.pdf") },
+      { brand: "rexroth", label: "Bolillas transportadoras", url: pdf("bolillas-transportadoras.pdf") },
     ],
   },
   {
@@ -260,12 +260,12 @@ const PRODUCTS = [
     specs: [["Alimentación", "12 a 24 v."], ["Capacidades de carga", "12 a 680 k."], ["Carreras disponibles", "entre 2 y 24 pulgadas"]],
     list: ["Disponible con tornillos a bolillas o trapezoidal.", "Opcional: equipos con freno, embragues y finales de carrera."],
     catalogs: [
-      { brand: "imw", label: "Catálogo IMW W200", url: pdf("26aActuadorW200.pdf") },
-      { brand: "imw", label: "Catálogo IMW W4", url: pdf("26bActuadorW4(8129).pdf") },
-      { brand: "imw", label: "Catálogo IMW W1", url: pdf("26cActuadorW1.pdf") },
-      { brand: "imw", label: "Catálogo IMW W2", url: pdf("26dActuadorW2.pdf") },
-      { brand: "imw", label: "Catálogo IMW W100", url: pdf("26eActuadorW100.pdf") },
-      { brand: "imw", label: "Catálogo IMW WB10", url: pdf("26fActuadorWB10.pdf") },
+      { brand: "imw", label: "Actuador W200", url: pdf("26aActuadorW200.pdf") },
+      { brand: "imw", label: "Actuador W4", url: pdf("26bActuadorW4(8129).pdf") },
+      { brand: "imw", label: "Actuador W1", url: pdf("26cActuadorW1.pdf") },
+      { brand: "imw", label: "Actuador W2", url: pdf("26dActuadorW2.pdf") },
+      { brand: "imw", label: "Actuador W100", url: pdf("26eActuadorW100.pdf") },
+      { brand: "imw", label: "Actuador WB10", url: pdf("26fActuadorWB10.pdf") },
     ],
   },
   {
@@ -273,8 +273,8 @@ const PRODUCTS = [
     images: imgs(169),
     body: ["Reglas magnéticas de medición lineal fabricadas bajo normas CE."],
     catalogs: [
-      { brand: "hiwin", label: "Catálogo HIWIN — Reglas de medición", url: pdf("27ReglasMedicionHIWIN.pdf") },
-      { brand: "hiwin", label: "Catálogo HEDSS — Encoders", url: pdf("EncodersHedss.pdf") },
+      { brand: "hiwin", label: "Reglas de medición", url: pdf("27ReglasMedicionHIWIN.pdf") },
+      { brand: "hiwin", label: "Encoders HEDSS", url: pdf("EncodersHedss.pdf") },
     ],
   },
   {

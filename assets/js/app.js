@@ -5,6 +5,21 @@
   const brandById = Object.fromEntries(BRANDS.map((b) => [b.id, b]));
   const catById = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
   const prodById = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
+  // versión liviana (480px) de las fotos de producto que ofrece el hosting actual
+  const small = (src) => src.replace(/(product-image-\d+)\.png$/, "$1-480.png");
+  // si una imagen falla, se reintenta una vez y luego se muestra un placeholder
+  document.addEventListener("error", (e) => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || img.src.startsWith("data:")) return;
+    if (!img.dataset.retry) {
+      img.dataset.retry = "1";
+      const src = img.src;
+      setTimeout(() => { img.src = src.includes("-480.png") ? src.replace("-480.png", ".png") : src + (src.includes("?") ? "&" : "?") + "r=1"; }, 1200);
+    } else {
+      img.classList.add("is-broken");
+      img.parentElement && img.parentElement.classList.add("img-fallback");
+    }
+  }, true);
   const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
   const waLink = (text) => `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(text)}`;
@@ -47,7 +62,7 @@
   const slidesEl = $("#heroSlides");
   const textEl = $("#heroText");
   const dotsEl = $("#heroDots");
-  slidesEl.innerHTML = HERO.map((s) => `<div class="hero__slide" style="background-image:url('${s.bg}')"></div>`).join("");
+  slidesEl.innerHTML = HERO.map(() => `<div class="hero__slide"></div>`).join("");
   dotsEl.innerHTML = HERO.map((s, i) => `<button role="tab" aria-label="Destacado ${i + 1}: ${esc(s.eyebrow)}"></button>`).join("");
   const slides = $$(".hero__slide", slidesEl);
   const dots = $$("button", dotsEl);
@@ -55,6 +70,8 @@
   const show = (i) => {
     cur = (i + HERO.length) % HERO.length;
     const s = HERO[cur];
+    // carga diferida: el slide actual y el siguiente
+    [cur, (cur + 1) % HERO.length].forEach((k) => { if (!slides[k].style.backgroundImage) slides[k].style.backgroundImage = `url('${HERO[k].bg}')`; });
     slides.forEach((el, k) => el.classList.toggle("is-on", k === cur));
     dots.forEach((el, k) => { el.classList.toggle("is-on", k === cur); el.setAttribute("aria-selected", k === cur); });
     textEl.innerHTML =
@@ -78,7 +95,6 @@
     if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
     tx = null;
   });
-  HERO.forEach((s) => { const i = new Image(); i.src = s.bg; });
   show(0);
 
   /* ---------- Categorías ---------- */
@@ -123,7 +139,7 @@
       return `
       <article class="card" style="animation-delay:${Math.min(i, 8) * 40}ms">
         <button class="card__img" data-open="${p.id}" aria-label="Ver ficha de ${esc(p.name)}">
-          <img src="${p.images[0]}" alt="${esc(p.name)}" loading="lazy">
+          <img src="${small(p.images[0])}" alt="${esc(p.name)}" loading="lazy" decoding="async">
           <span class="card__more">Ver ficha <svg><use href="#i-arrow"/></svg></span>
         </button>
         <div class="card__body">
@@ -152,10 +168,8 @@
 
   /* ---------- Marcas ---------- */
   $("#brands").innerHTML = BRANDS.map((b, i) => {
-    const n = (BRAND_PRODUCTS[b.id] || []).filter((id) => !prodById[id].soon).length;
     return `<button class="brandcard reveal" data-brand="${b.id}" style="transition-delay:${(i % 8) * 40}ms" aria-label="${esc(b.name)}: ver productos">
       <img src="${b.logo}" alt="${esc(b.name)}" loading="lazy">
-      <span class="brandcard__n">${n ? n + (n === 1 ? " producto" : " productos") : "Consultar"}</span>
     </button>`;
   }).join("");
   $("#brands").addEventListener("click", (e) => {
@@ -175,7 +189,7 @@
     const mainImg = $("#pdImg");
     mainImg.src = p.images[0];
     mainImg.alt = p.name;
-    $("#pdThumbs").innerHTML = p.images.length > 1 ? p.images.map((src, i) => `<button class="${i ? "" : "is-on"}" data-src="${src}" aria-label="Imagen ${i + 1}"><img src="${src}" alt=""></button>`).join("") : "";
+    $("#pdThumbs").innerHTML = p.images.length > 1 ? p.images.map((src, i) => `<button class="${i ? "" : "is-on"}" data-src="${src}" aria-label="Imagen ${i + 1}"><img src="${small(src)}" alt="" decoding="async"></button>`).join("") : "";
     $("#pdCat").textContent = p.cats.length ? p.cats.map((c) => catById[c].name).join(" · ") : "Marcas";
     $("#pdTitle").textContent = p.name;
     $("#pdBrands").innerHTML = p.brands.map((b) => `<img src="${brandById[b].logo}" alt="${esc(brandById[b].name)}" title="${esc(brandById[b].name)}">`).join("");
@@ -186,9 +200,22 @@
     if (p.list) html += `<ul>${p.list.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
     if (p.after) html += p.after.map((t) => `<p><b>${esc(t)}</b></p>`).join("");
     $("#pdText").innerHTML = html;
-    $("#pdCatalogs").innerHTML = p.catalogs.length ? `<h4>Catálogos y descargas</h4><ul>${p.catalogs.map((c) => c.url
-      ? `<li><a href="${c.url}" target="_blank" rel="noopener"><svg><use href="#i-${c.web ? "ext" : "pdf"}"/></svg>${esc(c.label)}<em>${c.web ? "Sitio web" : "Descargar"}</em></a></li>`
-      : `<li><span class="nolink"><svg><use href="#i-pdf"/></svg>${esc(c.label)} — consultar</span></li>`).join("")}</ul>` : "";
+    const groups = [];
+    p.catalogs.forEach((c) => {
+      let g = groups.find((x) => x.brand === c.brand);
+      if (!g) groups.push((g = { brand: c.brand, items: [] }));
+      g.items.push(c);
+    });
+    $("#pdCatalogs").innerHTML = groups.length ? `<h4>Catálogos y descargas por marca</h4>` + groups.map((g) => {
+      const b = brandById[g.brand];
+      const nPdf = g.items.filter((c) => c.url && !c.web).length;
+      return `<section class="pd__group">
+        <header><img src="${b.logo}" alt=""><b>${esc(b.name)}</b>${nPdf ? `<span>${nPdf} PDF</span>` : ""}</header>
+        <ul>${g.items.map((c) => c.url
+          ? `<li><a href="${c.url}" target="_blank" rel="noopener"><svg><use href="#i-${c.web ? "ext" : "pdf"}"/></svg>${esc(c.label)}<em>${c.web ? "Sitio web" : "Descargar"}</em></a></li>`
+          : `<li><span class="nolink"><svg><use href="#i-pdf"/></svg>${esc(c.label)} — consultar</span></li>`).join("")}</ul>
+      </section>`;
+    }).join("") : "";
     $("#pdMail").onclick = () => {
       pd.close();
       const msg = $("#form [name=mensaje]");
