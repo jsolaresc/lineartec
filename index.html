@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lineartec — Un mundo de soluciones en control de movimiento</title>
+  <meta name="description" content="Desde 2003 proveemos a la industria componentes mecánicos y electrónicos para control de movimiento: guías lineales, tornillos de bolas, sistemas estructurales de aluminio, motores paso a paso, servomotores, rodamientos y más. Distribuidores oficiales de SKF, THK, Rexroth, HIWIN y otras marcas líderes.">
+  <meta name="theme-color" content="#114388">
+  <meta property="og:title" content="Lineartec — Un mundo de soluciones">
+  <meta property="og:description" content="Componentes mecánicos y electrónicos para control de movimiento. Desde 2003.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/logo-lineartec.png">
+  <link rel="icon" type="image/png" href="assets/img/iso-lineartec.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ss-cnt-001c.esmsv.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#productos">Saltar al contenido</a>
+
+  <!-- Barra superior -->
+  <div class="topbar">
+    <div class="wrap topbar__in">
+      <span class="topbar__tag">Un mundo de soluciones</span>
+      <div class="topbar__links">
+        <a href="https://maps.google.com/maps?q=Omb%C3%BA+3737%2C+Ciudadela" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Ombú 3737, Ciudadela</a>
+        <a href="tel:+541144694800"><svg><use href="#i-phone"/></svg>+54 11 4469 4800</a>
+        <a href="mailto:info@lineartec.com.ar"><svg><use href="#i-mail"/></svg>info@lineartec.com.ar</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header" id="top">
+    <div class="wrap header__in">
+      <a class="brand" href="#inicio" aria-label="Lineartec — inicio">
+        <img src="assets/img/logo-lineartec.png" alt="Lineartec" width="150" height="60">
+      </a>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#inicio" data-spy="inicio">Bienvenido</a>
+        <a href="#productos" data-spy="productos">Productos</a>
+        <a href="#marcas" data-spy="marcas">Marcas</a>
+        <a href="#empresa" data-spy="empresa">Empresa</a>
+        <a href="#didactica" data-spy="didactica">División didáctica</a>
+        <a href="#contacto" data-spy="contacto">Contacto</a>
+        <a class="btn btn--wa nav__cta" href="#" data-wa><svg><use href="#i-wa"/></svg>WhatsApp</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio" aria-roledescription="carrusel" aria-label="Destacados">
+      <div class="hero__slides" id="heroSlides"></div>
+      <div class="hero__shade"></div>
+      <div class="wrap hero__content">
+        <div class="hero__text" id="heroText"></div>
+        <div class="hero__ctas">
+          <a class="btn btn--red" href="#productos">Ver productos <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost" href="#" data-wa><svg><use href="#i-wa"/></svg>Hablar con un asesor</a>
+        </div>
+      </div>
+      <div class="wrap hero__nav">
+        <div class="hero__dots" id="heroDots" role="tablist"></div>
+        <div class="hero__arrows">
+          <button class="iconbtn" id="heroPrev" aria-label="Anterior"><svg><use href="#i-chev-l"/></svg></button>
+          <button class="iconbtn" id="heroNext" aria-label="Siguiente"><svg><use href="#i-chev-r"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cifras -->
+    <section class="stats" aria-label="Lineartec en números">
+      <div class="wrap stats__in">
+        <div class="stat"><b>2003</b><span>Proveyendo a la industria desde</span></div>
+        <div class="stat"><b>16</b><span>Marcas mundiales representadas</span></div>
+        <div class="stat"><b>10</b><span>Líneas de producto</span></div>
+        <div class="stat"><b>Stock</b><span>permanente y servicio profesional y ágil</span></div>
+      </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section class="section" id="productos">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">Productos</p>
+          <h2>Componentes para control de movimiento</h2>
+          <p class="lead">Mecánica y electrónica para automatización industrial. Elegí una línea o explorá el catálogo completo con fichas técnicas y catálogos para descargar.</p>
+        </header>
+        <div class="cats" id="cats"></div>
+      </div>
+
+      <div class="catalog" id="catalogo">
+        <div class="wrap">
+          <div class="catalog__bar reveal">
+            <div class="catalog__title">
+              <h3>Catálogo</h3>
+              <span class="count" id="count"></span>
+            </div>
+            <div class="catalog__tools">
+              <label class="search"><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="Buscar producto, marca o modelo…" autocomplete="off"></label>
+              <label class="select"><span class="sr">Marca</span>
+                <select id="brandSel"><option value="">Todas las marcas</option></select>
+              </label>
+            </div>
+          </div>
+          <div class="chips" id="chips" role="toolbar" aria-label="Filtrar por línea"></div>
+          <div class="grid" id="grid"></div>
+          <p class="empty" id="empty" hidden>No encontramos productos con ese filtro. <a href="#" data-wa>Consultanos por WhatsApp</a> y te ayudamos.</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="help reveal">
+          <div>
+            <h3>¿No encontraste lo que buscabas?</h3>
+            <p>Si no encontraste lo que buscabas, contactate con nosotros y un asesor técnico te brindará la solución que estás buscando.</p>
+          </div>
+          <div class="help__ctas">
+            <a class="btn btn--wa" href="#" data-wa><svg><use href="#i-wa"/></svg>Escribinos por WhatsApp</a>
+            <a class="btn btn--line" href="#contacto">Enviar consulta</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARCAS -->
+    <section class="section section--tint" id="marcas">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">Marcas</p>
+          <h2>Distribuidores oficiales de</h2>
+          <p class="lead">Representamos a las principales marcas mundiales en desplazamiento lineal, rodamientos y control de movimiento. Tocá una marca para ver sus productos.</p>
+        </header>
+        <div class="brands" id="brands"></div>
+      </div>
+      <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
+    </section>
+
+    <!-- EMPRESA -->
+    <section class="section" id="empresa">
+      <div class="wrap split">
+        <div class="split__media reveal">
+          <img src="https://ss-cnt-001c.esmsv.com/r/content/host2/4300176a301ee87886a9637e963db6fb/editor/41.png" alt="Operario trabajando en un torno industrial" loading="lazy">
+          <div class="badge-year"><b>+20</b><span>años en la industria</span></div>
+        </div>
+        <div class="split__body reveal">
+          <p class="eyebrow">Empresa</p>
+          <h2>Líderes en provisión de componentes para desplazamientos lineales</h2>
+          <p class="lead">Somos una empresa que desde 2003 provee a la industria componentes mecánicos y electrónicos para control de movimiento.</p>
+          <ul class="checks">
+            <li>Representación de las principales marcas mundiales en desplazamiento lineal</li>
+            <li>Brindamos servicio profesional y ágil</li>
+            <li>Comprendemos y solucionamos en el menor tiempo posible las necesidades de nuestros clientes</li>
+            <li>Proveemos a las diferentes industrias una amplia variedad de productos</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="wrap offer reveal">
+        <div class="offer__list">
+          <h3>Proveemos a las diferentes industrias una amplia variedad de productos:</h3>
+          <ul>
+            <li><a href="#catalogo" data-cat="estructurales">Sistemas estructurales de aluminio</a></li>
+            <li><a href="#catalogo" data-cat="movimiento-lineal">Componentes para movimiento lineal</a></li>
+            <li><a href="#catalogo" data-cat="rodamientos">Rodamientos industriales y especiales</a></li>
+            <li><a href="#catalogo" data-cat="motores">Motores paso a paso y Servomotores</a></li>
+            <li><a href="#catalogo" data-cat="motores">Drivers</a></li>
+            <li>y demás componentes para automatización industrial</li>
+          </ul>
+        </div>
+        <div class="offer__photo" style="--bg:url('https://ss-cnt-001c.esmsv.com/r/content/host2/4300176a301ee87886a9637e963db6fb/editor/107.png')"></div>
+      </div>
+
+      <div class="wrap services">
+        <article class="service reveal"><svg><use href="#i-factory"/></svg><h3>Producción propia</h3><p>Producción en instalaciones propias sobre requerimiento específico de nuestros clientes.</p></article>
+        <article class="service reveal"><svg><use href="#i-truck"/></svg><h3>Entregas y envíos</h3><p>Entrega a domicilio y envíos sobre pedido.</p></article>
+        <article class="service reveal"><svg><use href="#i-route"/></svg><h3>Logística</h3><p>Logística sobre requerimiento.</p></article>
+      </div>
+    </section>
+
+    <!-- DIDÁCTICA -->
+    <section class="section section--dark" id="didactica">
+      <div class="wrap split split--rev">
+        <div class="split__media split__media--plain reveal">
+          <img src="https://ss-cnt-001c.esmsv.com/r/content/host2/4300176a301ee87886a9637e963db6fb/editor/232.png" alt="Equipamiento didáctico: bancos de trabajo y kits de automatización" loading="lazy">
+        </div>
+        <div class="split__body reveal">
+          <p class="eyebrow eyebrow--light">División didáctica</p>
+          <h2>Equipamiento didáctico</h2>
+          <p class="lead">Para más información envíenos un mail a <a href="mailto:didactica@lineartec.com.ar">didactica@lineartec.com.ar</a></p>
+          <a class="btn btn--red" href="mailto:didactica@lineartec.com.ar?subject=Consulta%20equipamiento%20did%C3%A1ctico"><svg><use href="#i-mail"/></svg>Escribir a División didáctica</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="section" id="contacto">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">Contacto</p>
+          <h2>Atención profesional personalizada</h2>
+          <p class="lead">Contanos qué necesitás y un asesor técnico te responde a la brevedad.</p>
+        </header>
+        <div class="contact">
+          <form class="form reveal" id="form" action="contacto.php" method="post" novalidate>
+            <div class="form__row">
+              <label>Nombre *<input name="nombre" required autocomplete="name"></label>
+              <label>E-mail *<input name="email" type="email" required autocomplete="email"></label>
+            </div>
+            <div class="form__row">
+              <label>Teléfono<input name="telefono" type="tel" autocomplete="tel"></label>
+              <label>Empresa<input name="empresa" autocomplete="organization"></label>
+            </div>
+            <label>Mensaje *<textarea name="mensaje" rows="5" required></textarea></label>
+            <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="form__foot">
+              <button class="btn btn--blue" type="submit">Enviar <svg><use href="#i-arrow"/></svg></button>
+              <p class="form__msg" id="formMsg" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <aside class="cinfo reveal">
+            <a class="cinfo__item" href="https://maps.google.com/maps?q=Omb%C3%BA+3737%2C+Ciudadela" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg><span><small>Dirección</small>Ombú 3737, Ciudadela</span></a>
+            <a class="cinfo__item" href="tel:+541144694800"><svg><use href="#i-phone"/></svg><span><small>Teléfono</small>+54 11 4469 4800</span></a>
+            <a class="cinfo__item" href="mailto:info@lineartec.com.ar"><svg><use href="#i-mail"/></svg><span><small>E-mail</small>info@lineartec.com.ar</span></a>
+            <a class="cinfo__item" href="#" data-wa><svg><use href="#i-wa"/></svg><span><small>WhatsApp</small>+54 9 11 5940-7011</span></a>
+            <div class="map"><iframe title="Mapa: Ombú 3737, Ciudadela" src="https://maps.google.com/maps?&q=Omb%C3%BA+3737%2C+Ciudadela&z=15&t=q&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__in">
+      <div class="footer__brand">
+        <img src="assets/img/logo-lineartec-blanco.png" alt="Lineartec" width="160" height="64" loading="lazy">
+        <p>Un mundo de soluciones.<br>Componentes mecánicos y electrónicos para control de movimiento desde 2003.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Pie">
+        <a href="#inicio">Bienvenido</a>
+        <a href="#productos">Productos</a>
+        <a href="#marcas">Marcas</a>
+        <a href="#didactica">División didáctica</a>
+        <a href="#empresa">Empresa</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="footer__contact">
+        <a href="https://maps.google.com/maps?q=Omb%C3%BA+3737%2C+Ciudadela" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Ombú 3737, Ciudadela</a>
+        <a href="tel:+541144694800"><svg><use href="#i-phone"/></svg>+54 11 4469 4800</a>
+        <a href="mailto:info@lineartec.com.ar"><svg><use href="#i-mail"/></svg>info@lineartec.com.ar</a>
+        <a href="#" data-wa><svg><use href="#i-wa"/></svg>+5491159407011</a>
+      </div>
+    </div>
+    <div class="wrap footer__legal">
+      <span>© <span id="year">2026</span> Lineartec. Todos los derechos reservados.</span>
+      <span>Diseño y desarrollo <a href="http://www.solaresconsultores.com.ar/" target="_blank" rel="noopener">Solares Consultores</a></span>
+    </div>
+  </footer>
+
+  <!-- WhatsApp flotante -->
+  <a class="wa-float" href="#" data-wa aria-label="Escribinos por WhatsApp"><svg><use href="#i-wa"/></svg><span>¿Te ayudamos?</span></a>
+
+  <!-- Ficha de producto -->
+  <dialog class="pd" id="pd" aria-labelledby="pdTitle">
+    <div class="pd__in">
+      <button class="pd__close iconbtn" id="pdClose" aria-label="Cerrar"><svg><use href="#i-x"/></svg></button>
+      <div class="pd__gallery">
+        <div class="pd__main"><img id="pdImg" alt=""></div>
+        <div class="pd__thumbs" id="pdThumbs"></div>
+      </div>
+      <div class="pd__body">
+        <p class="eyebrow" id="pdCat"></p>
+        <h2 id="pdTitle"></h2>
+        <div class="pd__brands" id="pdBrands"></div>
+        <div class="pd__ctas">
+          <a class="btn btn--wa" id="pdWa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enviar consulta por WhatsApp</a>
+          <a class="btn btn--line" id="pdMail" href="#contacto">Consultar por e-mail</a>
+        </div>
+        <div class="pd__text" id="pdText"></div>
+        <div class="pd__cats" id="pdCatalogs"></div>
+        <p class="pd__ship"><svg><use href="#i-truck"/></svg><span><b>Envío y medios de pago: a convenir.</b> Te contactaremos al teléfono que indicaste para coordinar el envío o entrega.</span></p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Íconos -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21s-7-6.2-7-12a7 7 0 1 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.92 9.92 0 1 0 12.04 2Zm0 18.1c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.07.9.91-3-.2-.31a8.16 8.16 0 1 1 6.91 3.75Zm4.48-6.1c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.13-.55.12-.17.24-.64.8-.78.96-.14.17-.29.19-.53.06-.25-.12-1.04-.38-1.98-1.22a7.4 7.4 0 0 1-1.37-1.7c-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3c-.22.25-.86.84-.86 2.05s.88 2.38 1 2.54c.13.17 1.73 2.64 4.2 3.7.58.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.46-.6 1.66-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5M12 11v6m-3-3 3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l6 4V10l6 4V5h4v16H3Zm4-4h2m4 0h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6" cy="17.5" r="1.8" fill="currentColor"/><circle cx="17" cy="17.5" r="1.8" fill="currentColor"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 18H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
