@@ -135,7 +135,6 @@
     $("#empty").hidden = list.length > 0;
     gridEl.innerHTML = list.map((p, i) => {
       const cat = p.cats[0] ? catById[p.cats[0]].name : "Marcas";
-      const pdfs = p.catalogs.filter((c) => c.url && !c.web).length;
       return `
       <article class="card" style="animation-delay:${Math.min(i, 8) * 40}ms">
         <button class="card__img" data-open="${p.id}" aria-label="Ver ficha de ${esc(p.name)}">
@@ -149,7 +148,6 @@
           <div class="card__foot">
             <button class="btn btn--line" data-open="${p.id}">Ver detalle</button>
             <a class="card__wa" href="${productWa(p)}" target="_blank" rel="noopener" aria-label="Consultar ${esc(p.name)} por WhatsApp"><svg><use href="#i-wa"/></svg></a>
-            ${pdfs ? `<span class="card__pdf"><svg><use href="#i-pdf"/></svg>${pdfs} PDF</span>` : ""}
           </div>
         </div>
       </article>`;
@@ -208,9 +206,8 @@
     });
     $("#pdCatalogs").innerHTML = groups.length ? `<h4>Catálogos y descargas por marca</h4>` + groups.map((g) => {
       const b = brandById[g.brand];
-      const nPdf = g.items.filter((c) => c.url && !c.web).length;
       return `<section class="pd__group">
-        <header><img src="${b.logo}" alt=""><b>${esc(b.name)}</b>${nPdf ? `<span>${nPdf} PDF</span>` : ""}</header>
+        <header><img src="${b.logo}" alt=""><b>${esc(b.name)}</b></header>
         <ul>${g.items.map((c) => c.url
           ? `<li><a href="${c.url}" target="_blank" rel="noopener"><svg><use href="#i-${c.web ? "ext" : "pdf"}"/></svg>${esc(c.label)}<em>${c.web ? "Sitio web" : "Descargar"}</em></a></li>`
           : `<li><span class="nolink"><svg><use href="#i-pdf"/></svg>${esc(c.label)} — consultar</span></li>`).join("")}</ul>
