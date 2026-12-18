@@ -1,9 +1,11 @@
 /* Contenido de Lineartec — relevado de lineartec.com.ar (dic 2026).
-   Imágenes y catálogos PDF se sirven desde el hosting actual (CDN). */
-const CDN = "https://ss-cnt-001c.esmsv.com/r/content/host2/4300176a301ee87886a9637e963db6fb";
-const ED = CDN + "/editor/";
-const PI = CDN + "/img/products/";
-const RES = CDN + "/resource/";
+   Imágenes: optimizadas en assets/img. Catálogos PDF: carpeta catalogos/ del hosting
+   (en la vista previa de GitHub Pages se leen del hosting anterior). */
+const OLD_CDN = "https://ss-cnt-001c.esmsv.com/r/content/host2/4300176a301ee87886a9637e963db6fb";
+const IS_PREVIEW = /github\.io$|githack\.com$/.test(location.hostname);
+const ED = "assets/img/sitio/";
+const PI = "assets/img/productos/";
+const RES = IS_PREVIEW ? OLD_CDN + "/resource/" : "catalogos/";
 
 const CONTACT = {
   address: "Ombú 3737, Ciudadela",
@@ -19,48 +21,48 @@ const CONTACT = {
 };
 
 const BRANDS = [
-  { id: "skf", name: "SKF", logo: ED + "77.png" },
-  { id: "thk", name: "THK", logo: ED + "53.png" },
-  { id: "rexroth", name: "Rexroth Bosch Group", logo: ED + "55.png" },
-  { id: "hiwin", name: "HIWIN", logo: ED + "47.png" },
-  { id: "cromsteel", name: "Cromsteel", logo: ED + "57.png" },
-  { id: "cts", name: "CTS", logo: ED + "59.png" },
-  { id: "ringfeder", name: "RINGFEDER", logo: ED + "65.png" },
-  { id: "rosa", name: "ROSA", logo: ED + "61.png" },
-  { id: "imw", name: "IMW", logo: ED + "63.png" },
-  { id: "fesma", name: "FESMA", logo: ED + "49.png" },
-  { id: "rollon", name: "ROLLON", logo: ED + "69.png" },
-  { id: "fulling", name: "Fulling Motors", logo: ED + "71.png" },
-  { id: "alwayse", name: "Alwayse", logo: ED + "73.png" },
-  { id: "yako", name: "YAKO", logo: ED + "67.png" },
-  { id: "cfg", name: "CFG", logo: ED + "75.png" },
-  { id: "isb", name: "ISB", logo: ED + "51.png" },
+  { id: "skf", name: "SKF", logo: ED + "77.webp" },
+  { id: "thk", name: "THK", logo: ED + "53.webp" },
+  { id: "rexroth", name: "Rexroth Bosch Group", logo: ED + "55.webp" },
+  { id: "hiwin", name: "HIWIN", logo: ED + "47.webp" },
+  { id: "cromsteel", name: "Cromsteel", logo: ED + "57.webp" },
+  { id: "cts", name: "CTS", logo: ED + "59.webp" },
+  { id: "ringfeder", name: "RINGFEDER", logo: ED + "65.webp" },
+  { id: "rosa", name: "ROSA", logo: ED + "61.webp" },
+  { id: "imw", name: "IMW", logo: ED + "63.webp" },
+  { id: "fesma", name: "FESMA", logo: ED + "49.webp" },
+  { id: "rollon", name: "ROLLON", logo: ED + "69.webp" },
+  { id: "fulling", name: "Fulling Motors", logo: ED + "71.webp" },
+  { id: "alwayse", name: "Alwayse", logo: ED + "73.webp" },
+  { id: "yako", name: "YAKO", logo: ED + "67.webp" },
+  { id: "cfg", name: "CFG", logo: ED + "75.webp" },
+  { id: "isb", name: "ISB", logo: ED + "51.webp" },
 ];
 
 const HERO = [
-  { bg: ED + "1.png", eyebrow: "Desde 2003", title: "Un mundo de soluciones", text: "Proveemos a la industria componentes mecánicos y electrónicos para control de movimiento", logo: null },
-  { bg: ED + "123.png", eyebrow: "Rexroth Bosch Group", title: "Las más precisas, eficientes e innovadoras soluciones de accionamiento y control", logo: ED + "9.png" },
-  { bg: ED + "11.png", eyebrow: "THK", title: "Pioneros mundiales en sistemas de movimiento lineal", logo: ED + "13.png" },
-  { bg: ED + "3.png", eyebrow: "HIWIN", title: "Líder en control de movimiento", logo: ED + "5.png" },
-  { bg: ED + "43.png", eyebrow: "SKF", title: "Líder mundial en rodamientos y accesorios para industrias", logo: ED + "45.png" },
+  { bg: ED + "1.webp", eyebrow: "Desde 2003", title: "Un mundo de soluciones", text: "Proveemos a la industria componentes mecánicos y electrónicos para control de movimiento", logo: null },
+  { bg: ED + "123.webp", eyebrow: "Rexroth Bosch Group", title: "Las más precisas, eficientes e innovadoras soluciones de accionamiento y control", logo: ED + "9.webp" },
+  { bg: ED + "11.webp", eyebrow: "THK", title: "Pioneros mundiales en sistemas de movimiento lineal", logo: ED + "13.webp" },
+  { bg: ED + "3.webp", eyebrow: "HIWIN", title: "Líder en control de movimiento", logo: ED + "5.webp" },
+  { bg: ED + "43.webp", eyebrow: "SKF", title: "Líder mundial en rodamientos y accesorios para industrias", logo: ED + "45.webp" },
 ];
 
 /* Las 10 líneas de producto de la home */
 const CATEGORIES = [
-  { id: "movimiento-lineal", name: "Componentes para movimiento lineal", img: ED + "134.png", sub: ["Guías lineales", "Tornillos de bolas recirculantes", "Ejes y rodamientos lineales", "Guías de rodillos cruzados", "Guías con roldanas", "Roll on", "Actuadores lineales"] },
-  { id: "estructurales", name: "Sistemas estructurales de aluminio", img: ED + "23.png" },
-  { id: "motores", name: "Motores paso a paso y servomotores", img: ED + "25.png", sub: ["Motores paso a paso", "Servomotores y drivers"] },
+  { id: "movimiento-lineal", name: "Componentes para movimiento lineal", img: ED + "134.webp", sub: ["Guías lineales", "Tornillos de bolas recirculantes", "Ejes y rodamientos lineales", "Guías de rodillos cruzados", "Guías con roldanas", "Roll on", "Actuadores lineales"] },
+  { id: "estructurales", name: "Sistemas estructurales de aluminio", img: ED + "23.webp" },
+  { id: "motores", name: "Motores paso a paso y servomotores", img: ED + "25.webp", sub: ["Motores paso a paso", "Servomotores y drivers"] },
   { id: "portacables", name: "Cadenas portacables", img: ED + "27.webp" },
   { id: "rodamientos", name: "Rodamientos especiales y antirretroceso", img: ED + "126.webp" },
   { id: "lineales-ejes", name: "Rodamientos lineales y ejes de precisión", img: ED + "136.webp" },
-  { id: "acoples", name: "Acoples y anillos de fijación", img: ED + "31.png" },
-  { id: "bolillas", name: "Bolillas transportadoras", img: ED + "33.png" },
-  { id: "actuadores-electricos", name: "Actuadores lineales eléctricos", img: ED + "130.png" },
-  { id: "reglas", name: "Reglas de medición y encoders", img: ED + "37.png", sub: ["Encoders", "Reglas magnéticas"] },
+  { id: "acoples", name: "Acoples y anillos de fijación", img: ED + "31.webp" },
+  { id: "bolillas", name: "Bolillas transportadoras", img: ED + "33.webp" },
+  { id: "actuadores-electricos", name: "Actuadores lineales eléctricos", img: ED + "130.webp" },
+  { id: "reglas", name: "Reglas de medición y encoders", img: ED + "37.webp", sub: ["Encoders", "Reglas magnéticas"] },
 ];
 
 const pdf = (f) => RES + encodeURIComponent(f);
-const imgs = (...n) => n.map((x) => PI + "product-image-" + x + ".png");
+const imgs = (...n) => n.map((x) => PI + "product-image-" + x + ".webp");
 
 const PRODUCTS = [
   {
@@ -78,7 +80,7 @@ const PRODUCTS = [
       { brand: "thk", label: "Guías lineales", url: pdf("3GuiasLinealesTHK.pdf") },
       { brand: "hiwin", label: "Guías lineales", url: pdf("Guias-Lineales-HiwinLINEARTEC.pdf") },
       { brand: "rexroth", label: "Guías lineales (2)", url: pdf("1(8759).pdf") },
-      { brand: "hiwin", label: "Guías lineales modelo CG", url: pdf("Guias-lineales-modeloCG.PDF") },
+      { brand: "hiwin", label: "Guías lineales modelo CG", url: pdf("Guias-lineales-modeloCG.pdf") },
       { brand: "rexroth", label: "Guías lineales (3)", url: pdf("1(4106).pdf") },
     ],
   },
@@ -205,7 +207,6 @@ const PRODUCTS = [
       { brand: "rexroth", label: "Estación FiFo de Rexroth", url: null, note: "Consultar" },
       { brand: "rexroth", label: "Puestos de trabajo regulables en altura", url: pdf("sist-estructurales-Puestosdetrabajoregulablesenaltura.pdf") },
       { brand: "rexroth", label: "Vario flow", url: pdf("17VARIOFLOW.pdf") },
-      { brand: "rexroth", label: "Vario flow — Sistemas estructurales", url: "http://docs.lineartec.com.ar/docs/VarioFlow-sistemasestructurales.pdf" },
       { brand: "rexroth", label: "Sistemas transfer", url: pdf("18ASistemastransferTS4.pdf") },
       { brand: "rexroth", label: "Sistemas transfer PLUS", url: pdf("18SistemastransferTS2PLUS.pdf") },
     ],
@@ -311,18 +312,18 @@ const XITE_INTRO = [
   "Rexroth ofrece una gama de servicios orientados a la práctica con productos del conocimiento en el área de la tecnología hidráulica.",
 ];
 const XITE_PRINCIPIOS = { title: "Por esta razón, la oferta siempre se elabora conforme a los mismos principios:", items: ["Equipo orientado a la práctica en el estado actual de la técnica", "Ofertas formativas específicas para los grupos destinatarios", "Métodos formativos y medios muy modernos"] };
-const edImgs = (...n) => n.map((x) => ED + x + ".png");
+const edImgs = (...n) => n.map((x) => ED + x + ".webp");
 
 const DIDACTIC = {
   intro: "Equipamiento didáctico",
   lines: [
-    { id: "rexroth-i40", name: "Equipamiento didáctico en automación Bosch Rexroth (i4.0)", logo: ED + "236.png", img: ED + "206.png", items: ["xite-hidraulica", "xite-neumatica", "xite-automatizacion"] },
-    { id: "lexsolar", name: "Equipamiento didáctico en energías renovables leXsolar", logo: ED + "238.png", img: ED + "146.png", items: ["lexsolar"] },
+    { id: "rexroth-i40", name: "Equipamiento didáctico en automación Bosch Rexroth (i4.0)", logo: ED + "236.webp", img: ED + "206.webp", items: ["xite-hidraulica", "xite-neumatica", "xite-automatizacion"] },
+    { id: "lexsolar", name: "Equipamiento didáctico en energías renovables leXsolar", logo: ED + "238.webp", img: ED + "146.webp", items: ["lexsolar"] },
   ],
   lexsolar: [
     ["Energía Eólica (Wind Energy)", 210], ["Energía Fotovoltaica (PV)", 212], ["Celda de hidrógeno (H2)", 214], ["Movilidad Eléctrica (Emobility)", 216], ["Biocombustibles (Biofuel)", 218],
     ["Energía Hidráulica (Hidropower)", 220], ["Energía Térmica (Thermal Energy)", 222], ["Red Inteligente (SmartGrid)", 224], ["NewEnergy World", 226], ["Ahorro de energía (Esave)", 228],
-  ].map(([name, n]) => ({ name, img: ED + n + ".png" })),
+  ].map(([name, n]) => ({ name, img: ED + n + ".webp" })),
 };
 
 const DIDACTIC_PRODUCTS = [
@@ -381,10 +382,10 @@ const DIDACTIC_PRODUCTS = [
   },
   {
     id: "lexsolar", didactic: true, name: "leXsolar — Energías renovables", short: "leXsolar", brands: [],
-    images: [ED + "146.png", ...DIDACTIC.lexsolar.map((x) => x.img)],
+    images: [ED + "146.webp", ...DIDACTIC.lexsolar.map((x) => x.img)],
     body: ["Equipamiento didáctico en energías renovables leXsolar."],
     groups: [{ title: "Líneas disponibles", items: DIDACTIC.lexsolar.map((x) => x.name) }],
     catalogs: [],
-    logo: ED + "238.png",
+    logo: ED + "238.webp",
   },
 ];

@@ -5,8 +5,8 @@
   const brandById = Object.fromEntries(BRANDS.map((b) => [b.id, b]));
   const catById = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
   const prodById = Object.fromEntries([...PRODUCTS, ...DIDACTIC_PRODUCTS].map((p) => [p.id, p]));
-  // versión liviana (480px) de las fotos de producto que ofrece el hosting actual
-  const small = (src) => src.replace(/(product-image-\d+)\.png$/, "$1-480.png");
+  // versión liviana (480px) de las fotos de producto
+  const small = (src) => src.replace(/(product-image-\d+)\.webp$/, "$1-480.webp");
   // si una imagen falla, se reintenta una vez y luego se muestra un placeholder
   document.addEventListener("error", (e) => {
     const img = e.target;
@@ -14,7 +14,7 @@
     if (!img.dataset.retry) {
       img.dataset.retry = "1";
       const src = img.src;
-      setTimeout(() => { img.src = src.includes("-480.png") ? src.replace("-480.png", ".png") : src + (src.includes("?") ? "&" : "?") + "r=1"; }, 1200);
+      setTimeout(() => { img.src = src.includes("-480.webp") ? src.replace("-480.webp", ".webp") : src + (src.includes("?") ? "&" : "?") + "r=1"; }, 1200);
     } else {
       img.classList.add("is-broken");
       img.parentElement && img.parentElement.classList.add("img-fallback");
