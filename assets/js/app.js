@@ -60,7 +60,7 @@
     textEl.innerHTML =
       (s.logo ? `<img class="hero__logo" src="${s.logo}" alt="${esc(s.eyebrow)}">` : `<span class="hero__eyebrow">${esc(s.eyebrow)}</span>`) +
       (cur === 0 ? `<h1>${esc(s.title)}</h1>` : `<h1 style="font-size:clamp(2.1rem,1.2rem + 3.4vw,3.9rem)">${esc(s.title)}</h1>`) +
-      (s.text ? `<p class="hero__lead">${esc(s.text)}</p>` : `<p class="hero__lead">Distribuidores oficiales en Argentina.</p>`);
+      (s.text ? `<p class="hero__lead">${esc(s.text)}</p>` : `<p class="hero__lead">Distribuidores oficiales.</p>`);
     clearTimeout(timer);
     if (!hero.classList.contains("is-paused")) timer = setTimeout(() => show(cur + 1), 6500);
   };
@@ -175,7 +175,7 @@
     const mainImg = $("#pdImg");
     mainImg.src = p.images[0];
     mainImg.alt = p.name;
-    $("#pdThumbs").innerHTML = p.images.length > 1 ? p.images.map((src, i) => `<button class="${i ? "" : "is-on"}" data-src="${src}" aria-label="Imagen ${i + 1}"><img src="${src}" alt="" loading="lazy"></button>`).join("") : "";
+    $("#pdThumbs").innerHTML = p.images.length > 1 ? p.images.map((src, i) => `<button class="${i ? "" : "is-on"}" data-src="${src}" aria-label="Imagen ${i + 1}"><img src="${src}" alt=""></button>`).join("") : "";
     $("#pdCat").textContent = p.cats.length ? p.cats.map((c) => catById[c].name).join(" · ") : "Marcas";
     $("#pdTitle").textContent = p.name;
     $("#pdBrands").innerHTML = p.brands.map((b) => `<img src="${brandById[b].logo}" alt="${esc(brandById[b].name)}" title="${esc(brandById[b].name)}">`).join("");
