@@ -304,3 +304,87 @@ const BRAND_PRODUCTS = {
   cfg: [],
   isb: ["proximamente"],
 };
+
+/* ---------- División didáctica ---------- */
+const XITE_INTRO = [
+  "Los conocimientos especializados y la competencia de los empleados se traducen en una ventaja decisiva dentro de la competencia internacional.",
+  "Rexroth ofrece una gama de servicios orientados a la práctica con productos del conocimiento en el área de la tecnología hidráulica.",
+];
+const XITE_PRINCIPIOS = { title: "Por esta razón, la oferta siempre se elabora conforme a los mismos principios:", items: ["Equipo orientado a la práctica en el estado actual de la técnica", "Ofertas formativas específicas para los grupos destinatarios", "Métodos formativos y medios muy modernos"] };
+const edImgs = (...n) => n.map((x) => ED + x + ".png");
+
+const DIDACTIC = {
+  intro: "Equipamiento didáctico",
+  lines: [
+    { id: "rexroth-i40", name: "Equipamiento didáctico en automación Bosch Rexroth (i4.0)", logo: ED + "236.png", img: ED + "206.png", items: ["xite-hidraulica", "xite-neumatica", "xite-automatizacion"] },
+    { id: "lexsolar", name: "Equipamiento didáctico en energías renovables leXsolar", logo: ED + "238.png", img: ED + "146.png", items: ["lexsolar"] },
+  ],
+  lexsolar: [
+    ["Energía Eólica (Wind Energy)", 210], ["Energía Fotovoltaica (PV)", 212], ["Celda de hidrógeno (H2)", 214], ["Movilidad Eléctrica (Emobility)", 216], ["Biocombustibles (Biofuel)", 218],
+    ["Energía Hidráulica (Hidropower)", 220], ["Energía Térmica (Thermal Energy)", 222], ["Red Inteligente (SmartGrid)", 224], ["NewEnergy World", 226], ["Ahorro de energía (Esave)", 228],
+  ].map(([name, n]) => ({ name, img: ED + n + ".png" })),
+};
+
+const DIDACTIC_PRODUCTS = [
+  {
+    id: "xite-hidraulica", didactic: true, name: "XITE System — Tecnología Hidráulica", short: "Tecnología Hidráulica", brands: ["rexroth"],
+    images: edImgs(170, 172, 174, 176, 178, 168),
+    body: XITE_INTRO, principles: XITE_PRINCIPIOS,
+    sections: [{ title: "Sistemas de formación", text: "Los sistemas modulares de formación desarrollados por los especialistas de Rexroth transmiten de forma práctica los conocimientos técnicos y la capacidad de resolución de problemas tanto a principiantes como a expertos. El conocimiento fundado y orientado a la práctica se experimenta gracias a los componentes de serie industriales." }],
+    groups: [
+      { title: "Sistemas de formación de Hidráulica Industrial", items: ["Hidráulica de conmutación", "Primeros pasos Hidráulica de conmutación", "Accionamiento manual Hidráulica de conmutación", "Accionamiento eléctrico Hidráulica de conmutación", "Búsqueda de fallas Hidráulica de conmutación", "Industria 4.0 en la hidráulica", "Técnica de válvulas de control continuas — Hidráulica proporcional", "Técnica de válvulas de control continuas — Hidráulica de regulación", "Accesorios en la hidráulica — Complementos"] },
+      { title: "Sistemas de formación de Hidráulica Móvil", items: ["Hidráulica móvil", "Mando de estrangulación Hidráulica móvil", "Mando Load Sensing Hidráulica móvil", "Mando LUDV Hidráulica móvil", "Sistemas de dirección hidrostáticos Hidráulica móvil", "Control electrohidráulico de válvulas", "Mando remoto programable (palanca de control) con electrónica de potencia integrada"] },
+      { title: "Estaciones y complementos", items: ["Estación de trabajo XITE Hydraulix 200", "Ampliaciones para la estación de trabajo XITE Hydraulix 200", "Estación de trabajo XITE Hydraulix 300", "Componentes y repuestos", "Accesorios"] },
+    ],
+    catalogs: [{ brand: "rexroth", label: "Descargar catálogo completo — Hydraulics training systems", url: "https://www.boschrexroth.com/media/243a8fad-6781-4047-9391-6ca5aadb04da" }],
+  },
+  {
+    id: "xite-neumatica", didactic: true, name: "XITE System — Tecnología Neumática", short: "Tecnología Neumática", brands: ["rexroth"],
+    images: edImgs(154, 160, 162, 164, 166, 158),
+    body: XITE_INTRO, principles: XITE_PRINCIPIOS,
+    sections: [{ title: "Sistemas de formación", text: "Los sistemas modulares de formación desarrollados por los especialistas de Rexroth transmiten de forma práctica los conocimientos técnicos y la capacidad de resolución de problemas tanto a principiantes como a expertos. El conocimiento fundado y orientado a la práctica se experimenta gracias a los componentes de serie industriales, con programas de estandarización internacional e interfaces abiertas." }],
+    groups: [
+      { title: "Sistemas de formación de Neumática", items: ["Accionamiento manual/neumático", "Accionamiento eléctrico", "Técnica de regulación", "Accesorios de neumática"] },
+      { title: "Estaciones y complementos", items: ["Estación de trabajo DS3", "Estación de trabajo WS200", "Componentes y repuestos", "Accesorios"] },
+    ],
+    catalogs: [{ brand: "rexroth", label: "Descargar catálogo completo — Training systems for pneumatics", url: "https://www.boschrexroth.com/media/7b81938e-cd59-459a-b051-76cb3e411707" }],
+  },
+  {
+    id: "xite-automatizacion", didactic: true, name: "XITE System — Tecnología de Automatización", short: "Tecnología de Automatización", brands: ["rexroth"],
+    images: edImgs(156, 182, 184, 186, 188, 190),
+    body: XITE_INTRO, principles: XITE_PRINCIPIOS,
+    sections: [{ title: "Sistemas de formación", text: "Los sistemas modulares de formación desarrollados por los especialistas de Rexroth transmiten de forma práctica los conocimientos técnicos y la capacidad de resolución de problemas tanto a principiantes como a expertos. El conocimiento fundado y orientado a la práctica se experimenta gracias a los componentes de serie industriales, con programas de estandarización internacional e interfaces abiertas." }],
+    groups: [
+      { title: "Sistemas de formación de Sensores", items: ["Sensores – Principios y aplicaciones", "Sensores – Ampliación", "Sensores – Técnica de automatización", "Maletín de prueba de materiales"] },
+      { title: "Estaciones y complementos", items: ["Estación de trabajo DS3", "Estación de trabajo WS200", "Maletín de placa ranurada", "Componentes y repuestos", "Accesorios"] },
+      { title: "Sistema de formación XITE Automax 100", items: [
+        "Aprendizaje paso a paso de temas de aprendizaje i4.0 individuales sobre sistemas independientes autárquicos.",
+        "Comienzo efectivo y económico en el conocimiento de i4.0 (incluidas las experiencias de las plantas de Bosch).",
+        "Contenido de aprendizaje de los cursos de técnico calificado i4.0 certificados por AHK/IHK.",
+        "Tecnología Easy Module Plug-in, \"sistema abierto\" para ampliaciones paso a paso. Sistema monousuario óptimo para cursos con numerosos participantes. Visualización de datos a través de IoT Gateway.",
+        "Sistemas monousuario conectables entre sí.",
+        "Requisitos mínimos de puesta en marcha.",
+        "Uso de componentes industriales de acuerdo a la tecnología actual (calidad / reconocimiento).",
+        "Opciones de ampliación y personalización por parte del cliente por cuenta propia requisitos/proyectos.",
+        "Diversa programación (programación de PLC según IEC61131-3 y alto nivel programación de lenguajes con Open Core Engineering).",
+        "Fácil almacenamiento del sistema en cajas de transporte para ubicaciones flexibles, ideal para la educación a distancia.",
+      ] },
+    ],
+    after: [
+      { title: "Sistema de formación XITE Automax 600 – Industria 4.0", paras: [
+        "El sistema de formación XITE Automax 600 consta de estaciones modulares individuales, que tematizan un proceso de fabricación digitalizado que abarca todo, desde la extracción inicial hasta el procesamiento con una prensa y el almacenamiento en un almacén vertical. El sistema se puede complementar con extras opcionales, tal como una estación de trabajo manual, un Cobot de 7 ejes o un sistema de transporte autónomo para la carga y descarga de la línea.",
+        "Los ejercicios cubren todo el proceso de valor. Los movimientos coordinados de los módulos, la visualización de datos y las interfaces de usuarios son programados por los estudiantes utilizando diferentes controles.",
+        "El sistema de formación está basado en una plataforma abierta y simplifica la conexión a varios sistemas IT de nivel superior, que van desde la planificación y el control de la producción hasta las aplicaciones en la nube, como análisis de datos y aprendizaje en base a AI. El carácter abierto del sistema lo hace compatible con expansiones de software como ERP y MES, lo que permite aprender contenido comercial IT o de gestión de la producción.",
+      ] },
+    ],
+    catalogs: [{ brand: "rexroth", label: "Descargar catálogo completo — Automatización", url: "https://www.boschrexroth.com/media/885027f9-96bf-4873-9159-3b5e97ea981a" }],
+  },
+  {
+    id: "lexsolar", didactic: true, name: "leXsolar — Energías renovables", short: "leXsolar", brands: [],
+    images: [ED + "146.png", ...DIDACTIC.lexsolar.map((x) => x.img)],
+    body: ["Equipamiento didáctico en energías renovables leXsolar."],
+    groups: [{ title: "Líneas disponibles", items: DIDACTIC.lexsolar.map((x) => x.name) }],
+    catalogs: [],
+    logo: ED + "238.png",
+  },
+];

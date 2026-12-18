@@ -4,7 +4,7 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const brandById = Object.fromEntries(BRANDS.map((b) => [b.id, b]));
   const catById = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
-  const prodById = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
+  const prodById = Object.fromEntries([...PRODUCTS, ...DIDACTIC_PRODUCTS].map((p) => [p.id, p]));
   // versión liviana (480px) de las fotos de producto que ofrece el hosting actual
   const small = (src) => src.replace(/(product-image-\d+)\.png$/, "$1-480.png");
   // si una imagen falla, se reintenta una vez y luego se muestra un placeholder
@@ -179,24 +179,43 @@
   const logos = BRANDS.map((b) => `<img src="${b.logo}" alt="">`).join("");
   $("#marquee").innerHTML = logos + logos;
 
+  /* ---------- División didáctica ---------- */
+  const lex = DIDACTIC.lexsolar;
+  $("#didacticLines").innerHTML = DIDACTIC.lines.map((l) => `
+    <article class="dline reveal">
+      <header class="dline__head">
+        <img class="dline__logo" src="${l.logo}" alt="">
+        <h3>${esc(l.name)}</h3>
+      </header>
+      ${l.id === "lexsolar"
+        ? `<div class="dgrid dgrid--lex">${lex.map((x, i) => `<button class="dtile" data-open="lexsolar" data-img="${i + 1}"><span class="dtile__img"><img src="${x.img}" alt="" loading="lazy"></span><span class="dtile__name">${esc(x.name)}</span></button>`).join("")}</div>`
+        : `<div class="dgrid">${l.items.map((id) => { const p = prodById[id]; return `<button class="dtile dtile--big" data-open="${id}"><span class="dtile__img"><img src="${p.images[0]}" alt="" loading="lazy"></span><span class="dtile__name">${esc(p.short)}<svg><use href="#i-arrow"/></svg></span></button>`; }).join("")}</div>`}
+    </article>`).join("");
+  $("#didacticLines").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-open]");
+    if (b) openProduct(b.dataset.open, true, +(b.dataset.img || 0));
+  });
+
   /* ---------- Ficha de producto ---------- */
   const pd = $("#pd");
-  const openProduct = (id, push = true) => {
+  const openProduct = (id, push = true, imgIdx = 0) => {
     const p = prodById[id];
     if (!p) return;
     const mainImg = $("#pdImg");
-    mainImg.src = p.images[0];
+    mainImg.src = p.images[imgIdx] || p.images[0];
     mainImg.alt = p.name;
-    $("#pdThumbs").innerHTML = p.images.length > 1 ? p.images.map((src, i) => `<button class="${i ? "" : "is-on"}" data-src="${src}" aria-label="Imagen ${i + 1}"><img src="${small(src)}" alt="" decoding="async"></button>`).join("") : "";
-    $("#pdCat").textContent = p.cats.length ? p.cats.map((c) => catById[c].name).join(" · ") : "Marcas";
+    $("#pdThumbs").innerHTML = p.images.length > 1 ? p.images.map((src, i) => `<button class="${i === imgIdx ? "is-on" : ""}" data-src="${src}" aria-label="Imagen ${i + 1}"><img src="${small(src)}" alt="" decoding="async"></button>`).join("") : "";
+    $("#pdCat").textContent = p.didactic ? "División didáctica" : p.cats.length ? p.cats.map((c) => catById[c].name).join(" · ") : "Marcas";
     $("#pdTitle").textContent = p.name;
-    $("#pdBrands").innerHTML = p.brands.map((b) => `<img src="${brandById[b].logo}" alt="${esc(brandById[b].name)}" title="${esc(brandById[b].name)}">`).join("");
+    $("#pdBrands").innerHTML = (p.logo ? `<img src="${p.logo}" alt="">` : "") + p.brands.map((b) => `<img src="${brandById[b].logo}" alt="${esc(brandById[b].name)}" title="${esc(brandById[b].name)}">`).join("");
     $("#pdWa").href = productWa(p);
     let html = (p.body || []).map((t) => `<p>${esc(t)}</p>`).join("");
     if (p.sections) html += p.sections.map((s) => `<h4>${esc(s.title)}</h4><p>${esc(s.text)}</p>`).join("");
     if (p.specs) html += `<div class="pd__specs">${p.specs.map(([k, v]) => `<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div>`;
     if (p.list) html += `<ul>${p.list.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
-    if (p.after) html += p.after.map((t) => `<p><b>${esc(t)}</b></p>`).join("");
+    if (p.principles) html += `<p>${esc(p.principles.title)}</p><ol class="pd__ol">${p.principles.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>`;
+    if (p.groups) html += p.groups.map((g) => `<h4>${esc(g.title)}</h4><ul>${g.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`).join("");
+    if (p.after) html += p.after.map((t) => typeof t === "string" ? `<p><b>${esc(t)}</b></p>` : `<h4>${esc(t.title)}</h4>${t.paras.map((x) => `<p>${esc(x)}</p>`).join("")}`).join("");
     $("#pdText").innerHTML = html;
     const groups = [];
     p.catalogs.forEach((c) => {
@@ -213,12 +232,19 @@
           : `<li><span class="nolink"><svg><use href="#i-pdf"/></svg>${esc(c.label)} — consultar</span></li>`).join("")}</ul>
       </section>`;
     }).join("") : "";
-    $("#pdMail").onclick = () => {
+    const mailBtn = $("#pdMail");
+    if (p.didactic) {
+      mailBtn.href = `mailto:${CONTACT.emailDidactica}?subject=${encodeURIComponent("Consulta: " + p.name)}`;
+      mailBtn.onclick = null;
+    } else {
+      mailBtn.href = "#contacto";
+      mailBtn.onclick = () => {
       pd.close();
       const msg = $("#form [name=mensaje]");
       msg.value = `Hola, quisiera recibir información sobre: ${p.name}.\n\n`;
       setTimeout(() => msg.focus({ preventScroll: true }), 600);
-    };
+      };
+    }
     if (!pd.open) pd.showModal();
     $(".pd__body", pd).scrollTop = 0;
     $(".pd__gallery", pd).scrollTop = 0;

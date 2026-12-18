@@ -227,6 +227,25 @@ p { margin: 0 0 1em; }
 .service h3 { color: var(--blue-d); margin-bottom: .3em; }
 .service p { color: var(--mute); margin: 0; }
 
+/* ---------- Didáctica ---------- */
+.didactic { display: grid; gap: 28px; margin-top: 64px; }
+.dline { background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .12); border-radius: 20px; padding: 28px; }
+.dline__head { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
+.dline__logo { height: 52px; width: auto; max-width: 140px; object-fit: contain; background: #fff; border-radius: 10px; padding: 6px 12px; }
+.dline__head h3 { color: #fff; font-size: 1.6rem; margin: 0; }
+.dgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.dgrid--lex { grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.dtile { display: flex; flex-direction: column; text-align: left; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: #fff; cursor: pointer; font: inherit; color: var(--blue-d); transition: transform .25s, box-shadow .25s; }
+.dtile:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(0, 0, 0, .3); }
+.dtile__img { aspect-ratio: 263 / 119; background: #fff; overflow: hidden; }
+.dtile--big .dtile__img { aspect-ratio: 4 / 3; }
+.dtile__img img { width: 100%; height: 100%; object-fit: contain; }
+.dtile__name { padding: 10px 12px; font: 600 .98rem/1.15 var(--head); border-top: 1px solid var(--line); flex: 1; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.dtile--big .dtile__name { font-size: 1.2rem; padding: 14px 16px; }
+.dtile__name svg { color: var(--red); }
+.pd__ol { margin: 0 0 18px; padding-left: 22px; color: #303c50; }
+.pd__ol li { margin-bottom: 4px; }
+
 /* ---------- Contacto ---------- */
 .contact { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: start; }
 .form { display: grid; gap: 16px; padding: 34px; border: 1px solid var(--line); border-radius: 20px; background: #fff; box-shadow: var(--shadow); }
@@ -322,6 +341,7 @@ p { margin: 0 0 1em; }
   .nav a:not(.btn) { padding: 10px 9px; font-size: .95rem; }
 }
 @media (max-width: 920px) {
+  .dgrid--lex { grid-template-columns: repeat(3, 1fr); }
   :root { --hdr: 66px; }
   .topbar__links a:first-child { display: none; }
   .brand img { height: 44px; }
@@ -373,6 +393,10 @@ p { margin: 0 0 1em; }
   .offer__list { padding: 28px 22px; }
   .offer__photo { min-height: 220px; }
   .services { grid-template-columns: 1fr; }
+  .dgrid, .dgrid--lex { grid-template-columns: repeat(2, 1fr); }
+  .dline { padding: 18px; }
+  .dline__head { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .dline__head h3 { font-size: 1.3rem; }
   .form { padding: 22px; }
   .form__row { grid-template-columns: 1fr; }
   .footer__in { grid-template-columns: 1fr; }
