@@ -374,7 +374,6 @@ p { margin: 0 0 1em; }
   .hero { min-height: 88vh; }
   .hero__content { padding-top: 90px; }
   .hero__text { min-height: 300px; }
-  .hero__eyebrow { font-size: .9rem; letter-spacing: .08em; }
   .hero__ctas .btn { flex: 1; justify-content: center; }
   .cats { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .cat__name { font-size: 1rem; padding: 12px; }
