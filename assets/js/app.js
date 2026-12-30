@@ -76,7 +76,7 @@
     dots.forEach((el, k) => { el.classList.toggle("is-on", k === cur); el.setAttribute("aria-selected", k === cur); });
     textEl.innerHTML =
       (s.logo ? `<img class="hero__logo" src="${s.logo}" alt="${esc(s.eyebrow)}">` : `<span class="hero__eyebrow">${esc(s.eyebrow)}</span>`) +
-      (cur === 0 ? `<h1>${esc(s.title)}</h1>` : `<h1 style="font-size:clamp(2.1rem,1.2rem + 3.4vw,3.9rem)">${esc(s.title)}</h1>`) +
+      `<h1 style="font-size:clamp(2.1rem,1.2rem + 3.4vw,3.9rem)">${esc(s.title)}</h1>` +
       (s.text ? `<p class="hero__lead">${esc(s.text)}</p>` : `<p class="hero__lead">Distribuidores oficiales.</p>`);
     clearTimeout(timer);
     if (!hero.classList.contains("is-paused")) timer = setTimeout(() => show(cur + 1), 6500);
