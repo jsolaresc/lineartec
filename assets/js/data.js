@@ -40,7 +40,7 @@ const BRANDS = [
 ];
 
 const HERO = [
-  { bg: ED + "1.webp", eyebrow: "Desde 2003", title: "Un mundo de soluciones", text: "Proveemos a la industria componentes mecánicos y electrónicos para control de movimiento", logo: null },
+  { bg: ED + "1.webp", eyebrow: "Un mundo de soluciones · Desde 2003", title: "Por qué una buena automatización empieza con los componentes", text: "Proveemos a la industria componentes mecánicos y electrónicos para control de movimiento", logo: null },
   { bg: ED + "123.webp", eyebrow: "Rexroth Bosch Group", title: "Las más precisas, eficientes e innovadoras soluciones de accionamiento y control", logo: ED + "9.webp" },
   { bg: ED + "11.webp", eyebrow: "THK", title: "Pioneros mundiales en sistemas de movimiento lineal", logo: ED + "13.webp" },
   { bg: ED + "3.webp", eyebrow: "HIWIN", title: "Líder en control de movimiento", logo: ED + "5.webp" },
